@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1f3d2b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>Cubons V4</title>
+</head>
+<body>
+<header><h1>Cubons V4</h1><p>cubage en direct puis export en quittant la parcelle</p></header>
+<nav>
+  <button data-tab="saisie" class="active">Saisie</button>
+  <button data-tab="synthese">Synthèse</button>
+  <button data-tab="modeEmploi">Mode d'emploi</button>
+</nav>
+<main>
+<section id="saisie" class="tab active">
+  <div class="card">
+    <label>Chantier / parcelle</label>
+    <input id="chantier" placeholder="ex : Forêt + parcelle" />
+  </div>
+  <div class="card" id="essenceCard">
+    <h2>Essence</h2>
+    <div id="essences" class="grid essence-grid buttons"></div>
+    <div id="essencePicker" class="picker hidden">
+      <label>Ajouter une essence à l’écran principal</label>
+      <select id="essenceSelect"></select>
+      <button id="confirmEssence" class="secondary">Ajouter cette essence</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>État / qualité optionnelle</h2>
+    <div id="qualites" class="grid buttons"></div>
+  </div>
+  <div class="card">
+    <h2>Diamètre à 1,30 m <span id="diametreValue">—</span> cm</h2>
+    <div id="diametres" class="grid diameter-grid small buttons"></div>
+  </div>
+  <div class="card">
+    <h2>Hauteur bois d’œuvre <span id="hauteurValue">—</span> m</h2>
+    <div id="hauteurs" class="grid small buttons"></div>
+  </div>
+  <div class="card" id="cheneSupCard">
+    <h2>Chêne supérieur</h2>
+    <div id="supOptions">
+      <h3>Hauteur qualité supérieure <span id="supHauteurValue">—</span> m</h3>
+      <div id="supHauteurs" class="grid small buttons"></div>
+    </div>
+  </div>
+  <div class="card result">
+    <h2>Prévisualisation</h2>
+    <div id="preview">Sélectionnez une essence, un diamètre et une hauteur.</div>
+    <button id="addTree" class="primary">Ajouter l’arbre</button><button id="cancelEdit" class="secondary hidden">Annuler la modification</button>
+  </div>
+  <div class="card">
+    <h2>Derniers arbres modifiables</h2>
+    <div id="lastTrees"></div>
+  </div>
+</section>
+<section id="synthese" class="tab">
+  <div class="card"><h2>Synthèse par essence</h2><div id="summary"></div></div>
+  <div class="card"><h2>Feuilles Excel prévues</h2><p class="muted">Chaque groupe essence/qualité est affecté à une feuille “Saisie ligne…”. La feuille “Chauffage” et les autres feuilles ne sont pas modifiées.</p><div id="exportPlan"></div></div>
+  <div class="card actions">
+    <button id="exportModele" class="primary">Exporter vers le modèle Excel</button>
+    <button id="exportCsv">Exporter CSV de contrôle</button>
+    <button id="printPdf">Exporter PDF</button>
+    <button id="clearAll" class="danger">⚠️ Réinitialisation</button>
+  </div>
+</section>
+
+<section id="modeEmploi" class="tab">
+  <div class="card">
+    <h2>Mode d'emploi</h2>
+    <p><strong>Cubons</strong> permet de saisir rapidement les arbres sur le terrain, puis d’exporter les quantités dans le modèle Excel de cubage.</p>
+  </div>
+  <div class="card">
+    <h2>1. Démarrer une parcelle</h2>
+    <p>Renseignez le champ <strong>Chantier / parcelle</strong>. Ce nom sera repris dans le nom du fichier exporté.</p>
+    <p class="muted">Exemple : Forêt_Longpont_P12 → Cubons_Forêt_Longpont_P12.xlsx</p>
+  </div>
+  <div class="card">
+    <h2>2. Saisir un arbre</h2>
+    <p>Choisissez successivement :</p>
+    <ol>
+      <li>l’essence ;</li>
+      <li>l’état ou la qualité, seulement si nécessaire ;</li>
+      <li>le diamètre à 1,30 m ;</li>
+      <li>la hauteur de bois d’œuvre ;</li>
+      <li>puis validez avec <strong>Ajouter l’arbre</strong>.</li>
+    </ol>
+    <p>Chaque arbre reçoit automatiquement un numéro. Les derniers arbres saisis peuvent être modifiés ou supprimés.</p>
+  </div>
+  <div class="card">
+    <h2>3. Chêne qualité supérieure</h2>
+    <p>Pour le chêne, sélectionnez directement la hauteur de qualité supérieure lorsque la bille de pied doit être distinguée.</p>
+    <p>À l’export, cette partie est envoyée dans la feuille <strong>Plus-value qualité 1</strong>. Le reste de la grume est envoyé dans les feuilles de saisie classiques.</p>
+  </div>
+  <div class="card">
+    <h2>4. Exporter</h2>
+    <p>En fin de parcelle, ouvrez l’onglet <strong>Synthèse</strong>, puis cliquez sur <strong>Exporter vers le modèle Excel</strong>.</p>
+    <p>L’application écrit uniquement dans les feuilles prévues et ne modifie pas la feuille <strong>Chauffage</strong>.</p>
+  </div>
+  <div class="card">
+    <h2>5. Réinitialiser</h2>
+    <p>Le bouton <strong>⚠️ Réinitialisation</strong> efface la saisie en cours et relance la numérotation des arbres à 1.</p>
+    <p class="muted">À utiliser seulement après avoir vérifié que l’export a bien été réalisé.</p>
+  </div>
+</section>
+<section id="printArea" class="print-only"></section>
+</main>
+<script src="jszip.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
